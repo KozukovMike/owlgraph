@@ -1,0 +1,115 @@
+@prefix : <http://example.com/ontology/company#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:hasAssignment a owl:ObjectProperty .
+:project a owl:ObjectProperty .
+:role a owl:ObjectProperty .
+:startDate a owl:DatatypeProperty .
+:endDate a owl:DatatypeProperty .
+
+##########
+# CBT_AI
+##########
+
+:Kozeukov_on_CBT_AI_RAGPilot a :ProjectAssignment ;
+  :project :CBT_AI_RAGPilot ;
+  :role :Backend ;
+  :startDate "2024-09-01"^^xsd:date ;
+  :endDate "2025-02-01"^^xsd:date .
+
+:Ragilo_on_CBT_AI_RAGPilot a :ProjectAssignment ;
+  :project :CBT_AI_RAGPilot ;
+  :role :Backend ;
+  :startDate "2024-10-01"^^xsd:date ;
+  :endDate "2025-02-01"^^xsd:date .
+
+:Prudnikova_on_CBT_AI_RAGPilot a :ProjectAssignment ;
+  :project :CBT_AI_RAGPilot ;
+  :role :QA ;
+  :startDate "2024-11-01"^^xsd:date ;
+  :endDate "2025-02-01"^^xsd:date .
+
+:Kozeukov_on_CBT_AI_FraudML a :ProjectAssignment ;
+  :project :CBT_AI_FraudML ;
+  :role :PM ;
+  :startDate "2023-05-01"^^xsd:date ;
+  :endDate "2024-01-01"^^xsd:date .
+
+##########
+# CBT_WEB
+##########
+
+:Volchek_on_CBT_WEB_CustomerPortal a :ProjectAssignment ;
+  :project :CBT_WEB_CustomerPortal ;
+  :role :Frontend ;
+  :startDate "2024-06-01"^^xsd:date ;
+  :endDate "2024-12-15"^^xsd:date .
+
+:Konstantinov_on_CBT_WEB_CustomerPortal a :ProjectAssignment ;
+  :project :CBT_WEB_CustomerPortal ;
+  :role :Backend ;
+  :startDate "2024-06-01"^^xsd:date ;
+  :endDate "2024-12-15"^^xsd:date .
+
+:Konstantinov_on_CBT_WEB_AdminDashboard a :ProjectAssignment ;
+  :project :CBT_WEB_AdminDashboard ;
+  :role :Backend ;
+  :startDate "2023-03-01"^^xsd:date ;
+  :endDate "2024-05-01"^^xsd:date .
+
+:Volchek_on_CBT_WEB_AdminDashboard a :ProjectAssignment ;
+  :project :CBT_WEB_AdminDashboard ;
+  :role :Frontend ;
+  :startDate "2023-09-01"^^xsd:date ;
+  :endDate "2024-05-01"^^xsd:date .
+
+##########
+# BSU_Physics
+##########
+
+:Konstantinov_on_BSU_Physics_OpticsLab a :ProjectAssignment ;
+  :project :BSU_Physics_OpticsLab ;
+  :role :Researcher ;
+  :startDate "2022-09-01"^^xsd:date ;
+  :endDate "2024-06-01"^^xsd:date .
+
+:Kurochkin_on_BSU_Physics_OpticsLab a :ProjectAssignment ;
+  :project :BSU_Physics_OpticsLab ;
+  :role :Lecturer ;
+  :startDate "2023-02-01"^^xsd:date ;
+  :endDate "2024-06-01"^^xsd:date .
+
+:Evseenko_on_BSU_Physics_NuclearSeminar a :ProjectAssignment ;
+  :project :BSU_Physics_NuclearSeminar ;
+  :role :Lecturer ;
+  :startDate "2021-09-01"^^xsd:date ;
+  :endDate "2024-06-01"^^xsd:date .
+
+:Evseenko_on_BSU_Physics_NuclearSeminar_Research a :ProjectAssignment ;
+  :project :BSU_Physics_NuclearSeminar ;
+  :role :Researcher ;
+  :startDate "2024-09-01"^^xsd:date ;
+  :endDate "2025-06-01"^^xsd:date .
+
+##########
+# BSU_Math
+##########
+
+:Kozeukov_on_BSU_Math_TopologySeminar a :ProjectAssignment ;
+  :project :BSU_Math_TopologySeminar ;
+  :role :Researcher ;
+  :startDate "2023-09-01"^^xsd:date ;
+  :endDate "2025-06-01"^^xsd:date .
+
+:Kozeukov_on_BSU_Math_TensorWorkshop a :ProjectAssignment ;
+  :project :BSU_Math_TensorWorkshop ;
+  :role :Lecturer ;
+  :startDate "2024-02-01"^^xsd:date ;
+  :endDate "2024-06-01"^^xsd:date .
+
+:Konstantinov_on_BSU_Math_TensorWorkshop a :ProjectAssignment ;
+  :project :BSU_Math_TensorWorkshop ;
+  :role :Researcher ;
+  :startDate "2023-02-01"^^xsd:date ;
+  :endDate "2023-12-01"^^xsd:date .

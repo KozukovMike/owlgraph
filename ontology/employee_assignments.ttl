@@ -1,0 +1,33 @@
+@prefix : <http://example.com/ontology/company#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+:hasAssignment a owl:ObjectProperty .
+
+:Kozeukov :hasAssignment
+  :Kozeukov_on_CBT_AI_RAGPilot,
+  :Kozeukov_on_CBT_AI_FraudML,
+  :Kozeukov_on_BSU_Math_TopologySeminar,
+  :Kozeukov_on_BSU_Math_TensorWorkshop .
+
+:Konstantinov :hasAssignment
+  :Konstantinov_on_CBT_WEB_CustomerPortal,
+  :Konstantinov_on_CBT_WEB_AdminDashboard,
+  :Konstantinov_on_BSU_Physics_OpticsLab,
+  :Konstantinov_on_BSU_Math_TensorWorkshop .
+
+:Volchek :hasAssignment
+  :Volchek_on_CBT_WEB_CustomerPortal,
+  :Volchek_on_CBT_WEB_AdminDashboard .
+
+:Ragilo :hasAssignment
+  :Ragilo_on_CBT_AI_RAGPilot .
+
+:Prudnikova :hasAssignment
+  :Prudnikova_on_CBT_AI_RAGPilot .
+
+:Evseenko :hasAssignment
+  :Evseenko_on_BSU_Physics_NuclearSeminar,
+  :Evseenko_on_BSU_Physics_NuclearSeminar_Research .
+
+:Kurochkin :hasAssignment
+  :Kurochkin_on_BSU_Physics_OpticsLab .

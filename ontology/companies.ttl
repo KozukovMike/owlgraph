@@ -1,0 +1,10 @@
+@prefix : <http://example.com/ontology/company#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+:CBT a :Company ;
+  rdfs:label "ЦБТ"@ru ;
+  rdfs:label "CBT"@en .
+
+:BSU a :Company ;
+  rdfs:label "БГУ"@ru ;
+  rdfs:label "BSU"@en .

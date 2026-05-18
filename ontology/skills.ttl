@@ -1,0 +1,153 @@
+@prefix : <http://example.com/ontology/company#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+:broaderSkill a owl:ObjectProperty .
+
+##########
+# Top-level categories
+##########
+
+:Backend a :Skill ;
+  rdfs:label "Бэкенд"@ru ;
+  rdfs:label "Backend"@en .
+
+:Frontend a :Skill ;
+  rdfs:label "Фронтенд"@ru ;
+  rdfs:label "Frontend"@en .
+
+:MachineLearning a :Skill ;
+  rdfs:label "Машинное обучение"@ru ;
+  rdfs:label "Machine learning"@en .
+
+:Math a :Skill ;
+  rdfs:label "Математика"@ru ;
+  rdfs:label "Math"@en .
+
+:Physics a :Skill ;
+  rdfs:label "Физика"@ru ;
+  rdfs:label "Physics"@en .
+
+##########
+# Backend ecosystems and languages
+##########
+
+:CSharp a :Skill ;
+  rdfs:label "C#"@ru ;
+  rdfs:label "C#"@en ;
+  :broaderSkill :Backend .
+
+:DotNET a :Skill ;
+  rdfs:label ".NET"@ru ;
+  rdfs:label ".NET"@en ;
+  :broaderSkill :CSharp .
+
+:AspNetCore a :Skill ;
+  rdfs:label "ASP.NET Core"@ru ;
+  rdfs:label "ASP.NET Core"@en ;
+  :broaderSkill :DotNET .
+
+:EntityFramework a :Skill ;
+  rdfs:label "Entity Framework"@ru ;
+  rdfs:label "Entity Framework"@en ;
+  :broaderSkill :DotNET .
+
+:Python a :Skill ;
+  rdfs:label "Python"@ru ;
+  rdfs:label "Python"@en ;
+  :broaderSkill :Backend ;
+  :broaderSkill :MachineLearning .
+
+:FastAPI a :Skill ;
+  rdfs:label "FastAPI"@ru ;
+  rdfs:label "FastAPI"@en ;
+  :broaderSkill :Python .
+
+:LangGraph a :Skill ;
+  rdfs:label "LangGraph"@ru ;
+  rdfs:label "LangGraph"@en ;
+  :broaderSkill :Python .
+
+##########
+# ML libraries (also belong to Python)
+##########
+
+:NumPy a :Skill ;
+  rdfs:label "NumPy"@ru ;
+  rdfs:label "NumPy"@en ;
+  :broaderSkill :Python ;
+  :broaderSkill :MachineLearning .
+
+:Pandas a :Skill ;
+  rdfs:label "Pandas"@ru ;
+  rdfs:label "Pandas"@en ;
+  :broaderSkill :Python ;
+  :broaderSkill :MachineLearning .
+
+:ScikitLearn a :Skill ;
+  rdfs:label "scikit-learn"@ru ;
+  rdfs:label "scikit-learn"@en ;
+  :broaderSkill :Python ;
+  :broaderSkill :MachineLearning .
+
+:PyTorch a :Skill ;
+  rdfs:label "PyTorch"@ru ;
+  rdfs:label "PyTorch"@en ;
+  :broaderSkill :Python ;
+  :broaderSkill :MachineLearning .
+
+:TensorFlow a :Skill ;
+  rdfs:label "TensorFlow"@ru ;
+  rdfs:label "TensorFlow"@en ;
+  :broaderSkill :Python ;
+  :broaderSkill :MachineLearning .
+
+##########
+# Frontend examples
+##########
+
+:JavaScript a :Skill ;
+  rdfs:label "JavaScript"@ru ;
+  rdfs:label "JavaScript"@en ;
+  :broaderSkill :Frontend .
+
+:TypeScript a :Skill ;
+  rdfs:label "TypeScript"@ru ;
+  rdfs:label "TypeScript"@en ;
+  :broaderSkill :JavaScript .
+
+:VueJS a :Skill ;
+  rdfs:label "Vue.js"@ru ;
+  rdfs:label "Vue.js"@en ;
+  :broaderSkill :Frontend ;
+  :broaderSkill :JavaScript .
+
+:React a :Skill ;
+  rdfs:label "React"@ru ;
+  rdfs:label "React"@en ;
+  :broaderSkill :Frontend ;
+  :broaderSkill :JavaScript .
+
+##########
+# Math / Physics examples
+##########
+
+:Topology a :Skill ;
+  rdfs:label "Топология"@ru ;
+  rdfs:label "Topology"@en ;
+  :broaderSkill :Math .
+
+:TensorMath a :Skill ;
+  rdfs:label "Тензорная математика"@ru ;
+  rdfs:label "Tensor math"@en ;
+  :broaderSkill :Math .
+
+:Optics a :Skill ;
+  rdfs:label "Оптика"@ru ;
+  rdfs:label "Optics"@en ;
+  :broaderSkill :Physics .
+
+:NuclearPhysics a :Skill ;
+  rdfs:label "Ядерная физика"@ru ;
+  rdfs:label "Nuclear physics"@en ;
+  :broaderSkill :Physics .

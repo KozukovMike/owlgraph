@@ -1,0 +1,156 @@
+@prefix : <http://example.com/ontology/company#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+##########
+# Declarations (so Protégé treats these as Object/Data properties, not annotations)
+##########
+:hasCompetency a owl:ObjectProperty .
+:skill a owl:ObjectProperty .
+:yearsExperience a owl:DatatypeProperty .
+:proficiencyScore a owl:DatatypeProperty .
+
+##########
+# CBT (IT company) — IT-focused competencies
+##########
+
+# Kozeukov (CBT)
+:Kozeukov_CBT_FastAPI_CR a :CompetencyRecord ;
+  :skill :FastAPI ;
+  :yearsExperience "3.5"^^xsd:decimal ;
+  :proficiencyScore "4"^^xsd:integer .
+
+:Kozeukov_CBT_LangGraph_CR a :CompetencyRecord ;
+  :skill :LangGraph ;
+  :yearsExperience "1.0"^^xsd:decimal ;
+  :proficiencyScore "3"^^xsd:integer .
+
+:Kozeukov_CBT_NumPy_CR a :CompetencyRecord ;
+  :skill :NumPy ;
+  :yearsExperience "2.0"^^xsd:decimal ;
+  :proficiencyScore "3"^^xsd:integer .
+
+:Kozeukov :hasCompetency :Kozeukov_CBT_FastAPI_CR, :Kozeukov_CBT_LangGraph_CR, :Kozeukov_CBT_NumPy_CR .
+
+# Konstantinov (CBT)
+:Konstantinov_CBT_DotNET_CR a :CompetencyRecord ;
+  :skill :DotNET ;
+  :yearsExperience "5.0"^^xsd:decimal ;
+  :proficiencyScore "4"^^xsd:integer .
+
+:Konstantinov_CBT_AspNetCore_CR a :CompetencyRecord ;
+  :skill :AspNetCore ;
+  :yearsExperience "3.5"^^xsd:decimal ;
+  :proficiencyScore "4"^^xsd:integer .
+
+:Konstantinov_CBT_EntityFramework_CR a :CompetencyRecord ;
+  :skill :EntityFramework ;
+  :yearsExperience "3.0"^^xsd:decimal ;
+  :proficiencyScore "4"^^xsd:integer .
+
+:Konstantinov :hasCompetency :Konstantinov_CBT_DotNET_CR, :Konstantinov_CBT_AspNetCore_CR, :Konstantinov_CBT_EntityFramework_CR .
+
+# Volchek (CBT)
+:Volchek_CBT_VueJS_CR a :CompetencyRecord ;
+  :skill :VueJS ;
+  :yearsExperience "2.5"^^xsd:decimal ;
+  :proficiencyScore "3"^^xsd:integer .
+
+:Volchek_CBT_TypeScript_CR a :CompetencyRecord ;
+  :skill :TypeScript ;
+  :yearsExperience "2.0"^^xsd:decimal ;
+  :proficiencyScore "3"^^xsd:integer .
+
+:Volchek_CBT_JavaScript_CR a :CompetencyRecord ;
+  :skill :JavaScript ;
+  :yearsExperience "3.0"^^xsd:decimal ;
+  :proficiencyScore "3"^^xsd:integer .
+
+:Volchek :hasCompetency :Volchek_CBT_VueJS_CR, :Volchek_CBT_TypeScript_CR, :Volchek_CBT_JavaScript_CR .
+
+# Ragilo (CBT)
+:Ragilo_CBT_PyTorch_CR a :CompetencyRecord ;
+  :skill :PyTorch ;
+  :yearsExperience "1.5"^^xsd:decimal ;
+  :proficiencyScore "3"^^xsd:integer .
+
+:Ragilo_CBT_ScikitLearn_CR a :CompetencyRecord ;
+  :skill :ScikitLearn ;
+  :yearsExperience "2.0"^^xsd:decimal ;
+  :proficiencyScore "3"^^xsd:integer .
+
+:Ragilo_CBT_Pandas_CR a :CompetencyRecord ;
+  :skill :Pandas ;
+  :yearsExperience "2.0"^^xsd:decimal ;
+  :proficiencyScore "3"^^xsd:integer .
+
+:Ragilo :hasCompetency :Ragilo_CBT_PyTorch_CR, :Ragilo_CBT_ScikitLearn_CR, :Ragilo_CBT_Pandas_CR .
+
+# Prudnikova (CBT)
+:Prudnikova_CBT_Pandas_CR a :CompetencyRecord ;
+  :skill :Pandas ;
+  :yearsExperience "1.5"^^xsd:decimal ;
+  :proficiencyScore "3"^^xsd:integer .
+
+:Prudnikova_CBT_NumPy_CR a :CompetencyRecord ;
+  :skill :NumPy ;
+  :yearsExperience "1.0"^^xsd:decimal ;
+  :proficiencyScore "2"^^xsd:integer .
+
+:Prudnikova :hasCompetency :Prudnikova_CBT_Pandas_CR, :Prudnikova_CBT_NumPy_CR .
+
+##########
+# BSU (physics-math university) — physics/math-focused competencies
+##########
+
+# Kozeukov (BSU)
+:Kozeukov_BSU_TensorMath_CR a :CompetencyRecord ;
+  :skill :TensorMath ;
+  :yearsExperience "3.0"^^xsd:decimal ;
+  :proficiencyScore "4"^^xsd:integer .
+
+:Kozeukov_BSU_Topology_CR a :CompetencyRecord ;
+  :skill :Topology ;
+  :yearsExperience "2.5"^^xsd:decimal ;
+  :proficiencyScore "3"^^xsd:integer .
+
+:Kozeukov :hasCompetency :Kozeukov_BSU_TensorMath_CR, :Kozeukov_BSU_Topology_CR .
+
+# Konstantinov (BSU)
+:Konstantinov_BSU_Optics_CR a :CompetencyRecord ;
+  :skill :Optics ;
+  :yearsExperience "4.0"^^xsd:decimal ;
+  :proficiencyScore "4"^^xsd:integer .
+
+:Konstantinov_BSU_Physics_CR a :CompetencyRecord ;
+  :skill :Physics ;
+  :yearsExperience "5.0"^^xsd:decimal ;
+  :proficiencyScore "4"^^xsd:integer .
+
+:Konstantinov :hasCompetency :Konstantinov_BSU_Optics_CR, :Konstantinov_BSU_Physics_CR .
+
+# Evseenko (BSU)
+:Evseenko_BSU_NuclearPhysics_CR a :CompetencyRecord ;
+  :skill :NuclearPhysics ;
+  :yearsExperience "4.0"^^xsd:decimal ;
+  :proficiencyScore "4"^^xsd:integer .
+
+:Evseenko_BSU_TensorMath_CR a :CompetencyRecord ;
+  :skill :TensorMath ;
+  :yearsExperience "2.0"^^xsd:decimal ;
+  :proficiencyScore "3"^^xsd:integer .
+
+:Evseenko :hasCompetency :Evseenko_BSU_NuclearPhysics_CR, :Evseenko_BSU_TensorMath_CR .
+
+# Kurochkin (BSU)
+:Kurochkin_BSU_Topology_CR a :CompetencyRecord ;
+  :skill :Topology ;
+  :yearsExperience "2.0"^^xsd:decimal ;
+  :proficiencyScore "3"^^xsd:integer .
+
+:Kurochkin_BSU_Optics_CR a :CompetencyRecord ;
+  :skill :Optics ;
+  :yearsExperience "1.5"^^xsd:decimal ;
+  :proficiencyScore "3"^^xsd:integer .
+
+:Kurochkin :hasCompetency :Kurochkin_BSU_Topology_CR, :Kurochkin_BSU_Optics_CR .

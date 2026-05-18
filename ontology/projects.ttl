@@ -1,0 +1,72 @@
+@prefix : <http://example.com/ontology/company#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Link projects to departments
+:ownedByDepartment a owl:ObjectProperty .
+:projectDescription a owl:DatatypeProperty .
+
+##########
+# CBT_AI (2 projects)
+##########
+
+:CBT_AI_RAGPilot a :Project ;
+  rdfs:label "RAG Pilot"@en ;
+  rdfs:label "Пилот RAG"@ru ;
+  :projectDescription "RAG + graph/ontology search prototype for internal knowledge."^^xsd:string ;
+  :ownedByDepartment :CBT_AI .
+
+:CBT_AI_FraudML a :Project ;
+  rdfs:label "Fraud ML"@en ;
+  rdfs:label "ML для антифрода"@ru ;
+  :projectDescription "Machine learning models for fraud detection and risk scoring."^^xsd:string ;
+  :ownedByDepartment :CBT_AI .
+
+##########
+# CBT_WEB (2 projects)
+##########
+
+:CBT_WEB_CustomerPortal a :Project ;
+  rdfs:label "Customer Portal"@en ;
+  rdfs:label "Клиентский портал"@ru ;
+  :projectDescription "Web portal for customers: accounts, services, support."^^xsd:string ;
+  :ownedByDepartment :CBT_WEB .
+
+:CBT_WEB_AdminDashboard a :Project ;
+  rdfs:label "Admin Dashboard"@en ;
+  rdfs:label "Админ-панель"@ru ;
+  :projectDescription "Internal web dashboard for operations and analytics."^^xsd:string ;
+  :ownedByDepartment :CBT_WEB .
+
+##########
+# BSU_Physics (2 projects)
+##########
+
+:BSU_Physics_OpticsLab a :Project ;
+  rdfs:label "Optics Lab"@en ;
+  rdfs:label "Лаборатория оптики"@ru ;
+  :projectDescription "Laboratory work and research projects in optics."^^xsd:string ;
+  :ownedByDepartment :BSU_Physics .
+
+:BSU_Physics_NuclearSeminar a :Project ;
+  rdfs:label "Nuclear Physics Seminar"@en ;
+  rdfs:label "Семинар по ядерной физике"@ru ;
+  :projectDescription "Seminar on nuclear physics topics and related research."^^xsd:string ;
+  :ownedByDepartment :BSU_Physics .
+
+##########
+# BSU_Math (2 projects)
+##########
+
+:BSU_Math_TopologySeminar a :Project ;
+  rdfs:label "Topology Seminar"@en ;
+  rdfs:label "Семинар по топологии"@ru ;
+  :projectDescription "Seminar and research discussions on topology."^^xsd:string ;
+  :ownedByDepartment :BSU_Math .
+
+:BSU_Math_TensorWorkshop a :Project ;
+  rdfs:label "Tensor Math Workshop"@en ;
+  rdfs:label "Воркшоп по тензорной математике"@ru ;
+  :projectDescription "Workshop series on tensor mathematics and applications."^^xsd:string ;
+  :ownedByDepartment :BSU_Math .

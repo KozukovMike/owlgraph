@@ -1,0 +1,29 @@
+@prefix : <http://example.com/ontology/company#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+:role a owl:ObjectProperty .
+
+:Backend a :Role ;
+  rdfs:label "Бэкенд"@ru ;
+  rdfs:label "Backend"@en .
+
+:Frontend a :Role ;
+  rdfs:label "Фронтенд"@ru ;
+  rdfs:label "Frontend"@en .
+
+:QA a :Role ;
+  rdfs:label "Тестирование"@ru ;
+  rdfs:label "QA"@en .
+
+:PM a :Role ;
+  rdfs:label "Менеджер проекта"@ru ;
+  rdfs:label "PM"@en .
+
+:Researcher a :Role ;
+  rdfs:label "Исследователь"@ru ;
+  rdfs:label "Researcher"@en .
+
+:Lecturer a :Role ;
+  rdfs:label "Преподаватель"@ru ;
+  rdfs:label "Lecturer"@en .

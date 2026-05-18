@@ -1,0 +1,24 @@
+@prefix : <http://example.com/ontology/company#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+:hasDepartment a owl:ObjectProperty .
+
+:CBT_AI a :Department ;
+  rdfs:label "AI"@en ;
+  rdfs:label "ИИ"@ru .
+
+:CBT_WEB a :Department ;
+  rdfs:label "WEB"@en ;
+  rdfs:label "Веб"@ru .
+
+:BSU_Physics a :Department ;
+  rdfs:label "Physics"@en ;
+  rdfs:label "Физика"@ru .
+
+:BSU_Math a :Department ;
+  rdfs:label "Math"@en ;
+  rdfs:label "Математика"@ru .
+
+:CBT :hasDepartment :CBT_AI, :CBT_WEB .
+:BSU :hasDepartment :BSU_Physics, :BSU_Math .

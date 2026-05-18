@@ -1,0 +1,40 @@
+@prefix : <http://example.com/ontology/company#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+:worksFor a owl:ObjectProperty .
+
+:Kozeukov a :Employee ;
+  rdfs:label "Козюков"@ru ;
+  rdfs:label "Kozeukov"@en ;
+  :worksFor :CBT, :BSU .
+
+:Konstantinov a :Employee ;
+  rdfs:label "Константинов"@ru ;
+  rdfs:label "Konstantinov"@en ;
+  :worksFor :CBT, :BSU .
+
+:Volchek a :Employee ;
+  rdfs:label "Волчек"@ru ;
+  rdfs:label "Volchek"@en ;
+  :worksFor :CBT .
+
+:Ragilo a :Employee ;
+  rdfs:label "Рагило"@ru ;
+  rdfs:label "Ragilo"@en ;
+  :worksFor :CBT .
+
+:Prudnikova a :Employee ;
+  rdfs:label "Прудникова"@ru ;
+  rdfs:label "Prudnikova"@en ;
+  :worksFor :CBT .
+
+:Evseenko a :Employee ;
+  rdfs:label "Евсеенко"@ru ;
+  rdfs:label "Evseenko"@en ;
+  :worksFor :BSU .
+
+:Kurochkin a :Employee ;
+  rdfs:label "Курочкин"@ru ;
+  rdfs:label "Kurochkin"@en ;
+  :worksFor :BSU .

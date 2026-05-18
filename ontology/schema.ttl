@@ -1,0 +1,267 @@
+@prefix : <http://example.com/ontology/company#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <http://example.com/ontology/company#> .
+
+<http://example.com/ontology/company> rdf:type owl:Ontology ;
+                                       owl:imports <file:/C:/Users/mike/OneDrive/Рабочий%20стол/мага/companies.ttl> ,
+                                                   <file:/C:/Users/mike/OneDrive/Рабочий%20стол/мага/competencies.ttl> ,
+                                                   <file:/C:/Users/mike/OneDrive/Рабочий%20стол/мага/departments.ttl> ,
+                                                   <file:/C:/Users/mike/OneDrive/Рабочий%20стол/мага/employee_assignments.ttl> ,
+                                                   <file:/C:/Users/mike/OneDrive/Рабочий%20стол/мага/employees.ttl> ,
+                                                   <file:/C:/Users/mike/OneDrive/Рабочий%20стол/мага/project_assignments.ttl> ,
+                                                   <file:/C:/Users/mike/OneDrive/Рабочий%20стол/мага/projects.ttl> ,
+                                                   <file:/C:/Users/mike/OneDrive/Рабочий%20стол/мага/roles.ttl> ,
+                                                   <file:/C:/Users/mike/OneDrive/Рабочий%20стол/мага/skills.ttl> .
+
+#################################################################
+#    Datatypes
+#################################################################
+
+###  http://www.w3.org/2001/XMLSchema#date
+xsd:date rdf:type rdfs:Datatype .
+
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://example.com/ontology/company#broaderSkill
+:broaderSkill rdf:type owl:ObjectProperty ,
+                       owl:TransitiveProperty ;
+              rdfs:domain :Skill ;
+              rdfs:range :Skill ;
+              rdfs:comment "Skill hierarchy: links a specific skill to a more general one (e.g., FastAPI → Python)."@en ,
+                           "Иерархия навыков: связывает частный навык с более общим (например FastAPI → Python)."@ru ;
+              rdfs:label "broader skill"@en ,
+                         "более общий навык"@ru .
+
+
+###  http://example.com/ontology/company#hasAssignment
+:hasAssignment rdf:type owl:ObjectProperty ;
+               rdfs:domain :Employee ;
+               rdfs:range :ProjectAssignment ;
+               rdfs:comment "Links an employee to their project assignments (role and dates)."@en ,
+                            "Связывает сотрудника с фактами участия в проектах (роль и даты)."@ru ;
+               rdfs:label "has project assignment"@en ,
+                          "участвует в проектах"@ru .
+
+
+###  http://example.com/ontology/company#hasCompetency
+:hasCompetency rdf:type owl:ObjectProperty ;
+               rdfs:domain :Employee ;
+               rdfs:range :CompetencyRecord ;
+               rdfs:comment "Links an employee to a competency record (skill, level, experience)."@en ,
+                            "Связывает сотрудника с записью компетенции (навык, уровень, опыт)."@ru ;
+               rdfs:label "has competency record"@en ,
+                          "имеет компетенцию"@ru .
+
+
+###  http://example.com/ontology/company#hasDepartment
+:hasDepartment rdf:type owl:ObjectProperty ;
+               rdfs:domain :Company ;
+               rdfs:range :Department ;
+               rdfs:comment "Links a company to its departments."@en ,
+                            "Связывает компанию с её отделами."@ru ;
+               rdfs:label "has department"@en ,
+                          "имеет отдел"@ru .
+
+
+###  http://example.com/ontology/company#hasSkill
+:hasSkill rdf:type owl:ObjectProperty ;
+          rdfs:domain :Employee ;
+          rdfs:range :Skill ;
+          owl:propertyChainAxiom ( :hasCompetency
+                                   :skill
+                                 ) .
+
+
+###  http://example.com/ontology/company#project
+:project rdf:type owl:ObjectProperty ;
+         rdfs:domain :ProjectAssignment ;
+         rdfs:range :Project ;
+         rdfs:comment "Specifies the project that an assignment belongs to."@en ,
+                      "Указывает, к какому проекту относится участие."@ru ;
+         rdfs:label "project"@en ,
+                    "проект"@ru .
+
+
+###  http://example.com/ontology/company#role
+:role rdf:type owl:ObjectProperty ;
+      rdfs:domain :ProjectAssignment ;
+      rdfs:range :Role ;
+      rdfs:label "The employee's role within a project assignment (e.g., Backend/Frontend/QA)."@en ,
+                 "role"@en ,
+                 "Роль сотрудника в рамках участия в проекте (например Backend/Frontend/QA)."@ru ,
+                 "роль"@ru .
+
+
+###  http://example.com/ontology/company#skill
+:skill rdf:type owl:ObjectProperty ;
+       rdfs:domain :CompetencyRecord ;
+       rdfs:range :Skill ;
+       owl:propertyChainAxiom ( :skill
+                                :broaderSkill
+                              ) ;
+       rdfs:comment "Specifies the skill/technology that a competency record is about."@en ,
+                    "Указывает навык/технологию, к которой относится запись компетенции."@ru ;
+       rdfs:label "skill"@en ,
+                  "навык"@ru .
+
+
+###  http://example.com/ontology/company#workedOn
+:workedOn rdf:type owl:ObjectProperty ;
+          rdfs:domain :Employee ;
+          rdfs:range :Project ;
+          owl:propertyChainAxiom ( :hasAssignment
+                                   :project
+                                 ) .
+
+
+###  http://example.com/ontology/company#worksFor
+:worksFor rdf:type owl:ObjectProperty ;
+          rdfs:domain :Employee ;
+          rdfs:range :Company ;
+          owl:propertyChainAxiom ( :worksIn
+                                   [ owl:inverseOf :hasDepartment
+                                   ]
+                                 ) .
+
+
+###  http://example.com/ontology/company#worksIn
+:worksIn rdf:type owl:ObjectProperty ,
+                  owl:FunctionalProperty ;
+         rdfs:domain :Employee ;
+         rdfs:range :Department ;
+         rdfs:comment "Links an employee to the department they work in."@en ,
+                      "Связывает сотрудника с отделом, в котором он работает."@ru ;
+         rdfs:label "works in"@en ,
+                    "работает в отделе"@ru .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  http://example.com/ontology/company#endDate
+:endDate rdf:type owl:DatatypeProperty ;
+         rdfs:domain :ProjectAssignment ;
+         rdfs:range xsd:date ;
+         rdfs:comment "End date of an employee's participation in a project."@en ,
+                      "Дата окончания участия сотрудника в проекте."@ru ;
+         rdfs:label "end date"@en ,
+                    "дата окончания"@ru .
+
+
+###  http://example.com/ontology/company#proficiencyScore
+:proficiencyScore rdf:type owl:DatatypeProperty ;
+                  rdfs:domain :CompetencyRecord ;
+                  rdfs:range xsd:integer ;
+                  rdfs:comment "Skill proficiency rating (e.g., 1–5)."@en ,
+                               "Оценка уровня владения навыком (например 1–5)."@ru ;
+                  rdfs:label "proficiency score"@en ,
+                             "уровень"@ru .
+
+
+###  http://example.com/ontology/company#projectDescription
+:projectDescription rdf:type owl:DatatypeProperty ;
+                    rdfs:domain :Project ;
+                    rdfs:range xsd:string ;
+                    rdfs:comment "Short textual description of the project."@en ,
+                                 "Краткое текстовое описание проекта."@ru ;
+                    rdfs:label "project description"@en ,
+                               "описание проекта"@ru .
+
+
+###  http://example.com/ontology/company#startDate
+:startDate rdf:type owl:DatatypeProperty ;
+           rdfs:domain :ProjectAssignment ;
+           rdfs:range xsd:date ;
+           rdfs:comment "Start date of an employee's participation in a project."@en ,
+                        "Дата начала участия сотрудника в проекте."@ru ;
+           rdfs:label "start date"@en ,
+                      "дата начала"@ru .
+
+
+###  http://example.com/ontology/company#yearsExperience
+:yearsExperience rdf:type owl:DatatypeProperty ;
+                 rdfs:domain :CompetencyRecord ;
+                 rdfs:range xsd:decimal ;
+                 rdfs:comment "Number of years of experience for the skill in a competency record."@en ,
+                              "Количество лет опыта по навыку в рамках записи компетенции."@ru ;
+                 rdfs:label "years of experience"@en ,
+                            "опыт (лет)"@ru .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://example.com/ontology/company#Company
+:Company rdf:type owl:Class ;
+         rdfs:comment "An organization that contains departments, employees, and projects."@en ,
+                      "Юридическое лицо или организация, внутри которой определены отделы, сотрудники и проекты."@ru ;
+         rdfs:label "Company"@en ,
+                    "Компания"@ru .
+
+
+###  http://example.com/ontology/company#CompetencyRecord
+:CompetencyRecord rdf:type owl:Class ;
+                  rdfs:comment "A statement that an employee has a skill, including proficiency level and experience (e.g., years)."@en ,
+                               "Факт владения навыком конкретным сотрудником с указанием уровня и опыта (например, в годах)."@ru ;
+                  rdfs:label "Competency record"@en ,
+                             "Запись о компетенции"@ru .
+
+
+###  http://example.com/ontology/company#Department
+:Department rdf:type owl:Class ;
+            rdfs:comment "An organizational unit within a company to which employees belong."@en ,
+                         "Организационное подразделение компании, к которому относятся сотрудники."@ru ;
+            rdfs:label "Department"@en ,
+                       "Отдел"@ru .
+
+
+###  http://example.com/ontology/company#Employee
+:Employee rdf:type owl:Class ;
+          rdfs:comment "A person working in the company, belonging to a department, with competencies and project experience."@en ,
+                       "Человек, работающий в компании, принадлежащий отделу и имеющий компетенции и опыт участия в проектах."@ru ;
+          rdfs:label "Employee"@en ,
+                     "Сотрудник"@ru .
+
+
+###  http://example.com/ontology/company#Project
+:Project rdf:type owl:Class ;
+         rdfs:comment "A work initiative with description, in which employees participate with roles and time periods."@en ,
+                      "Работа/инициатива с описанием, в которой участвуют сотрудники в рамках ролей и периодов."@ru ;
+         rdfs:label "Project"@en ,
+                    "Проект"@ru .
+
+
+###  http://example.com/ontology/company#ProjectAssignment
+:ProjectAssignment rdf:type owl:Class ;
+                   rdfs:comment "An employee’s participation in a project with a role and start/end dates."@en ,
+                                "Факт участия сотрудника в проекте с ролью и датами начала/окончания."@ru ;
+                   rdfs:label "Project assignment"@en ,
+                              "Участие в проекте"@ru .
+
+
+###  http://example.com/ontology/company#Role
+:Role rdf:type owl:Class ;
+      rdfs:comment "A role an employee performs in a project or team (e.g., Backend, Frontend, QA, PM)."@en ,
+                   "Тип роли сотрудника в проекте или в команде (например Backend, Frontend, QA, PM)."@ru ;
+      rdfs:label "Role"@en ,
+                 "Роль"@ru .
+
+
+###  http://example.com/ontology/company#Skill
+:Skill rdf:type owl:Class ;
+       rdfs:comment "A technology or competency (language, framework, tool) used to describe employee expertise."@en ,
+                    "Компетенция/технология (язык, фреймворк, инструмент), по которой оценивается опыт сотрудника."@ru ;
+       rdfs:label "Skill"@en ,
+                  "Навык"@ru .
+
+
+###  Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi
